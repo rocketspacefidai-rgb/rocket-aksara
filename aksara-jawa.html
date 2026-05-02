@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aksara Jawa — Transliterasi Baku</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C8952A;
+  --gold-l: #E8B84B;
+  --gold-pale: #FDF3DC;
+  --ink: #1A1208;
+  --ink2: #2D2010;
+  --brown: #6B4C1E;
+  --cream: #FAF5E9;
+  --cream2: #F2E8D0;
+  --white: #FFFFFF;
+  --red: #8B2020;
+  --teal: #1A5C5C;
+  --border: rgba(200,149,42,0.22);
+  --shadow: 0 4px 24px rgba(200,149,42,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND PATTERN ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.035;
+  background-image:
+    radial-gradient(circle at 25px 25px, var(--ink) 2px, transparent 2px),
+    radial-gradient(circle at 75px 75px, var(--ink) 2px, transparent 2px),
+    radial-gradient(circle at 50px 0px, var(--ink) 1px, transparent 1px),
+    radial-gradient(circle at 0px 50px, var(--ink) 1px, transparent 1px),
+    radial-gradient(circle at 100px 50px, var(--ink) 1px, transparent 1px);
+  background-size: 100px 100px;
+  pointer-events: none;
+}
+
+/* ── FLOATING PARTICLES ── */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 20px;
+  opacity: 0;
+  animation: floatParticle linear infinite;
+  z-index: 0;
+  color: var(--gold);
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.12; }
+  90% { opacity: 0.08; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── WRAPPER ── */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 52px 0 32px;
+  animation: fadeSlideDown 0.8s cubic-bezier(.16,1,.3,1) both;
+}
+
+.hero-script {
+  font-size: 60px;
+  line-height: 1.1;
+  letter-spacing: 6px;
+  color: var(--gold);
+  animation: glowPulse 4s ease-in-out infinite;
+  margin-bottom: 8px;
+}
+
+.hero-ornament {
+  font-size: 14px;
+  letter-spacing: 14px;
+  color: var(--gold);
+  opacity: 0.55;
+  margin: 10px 0 14px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: var(--brown);
+  margin-top: 5px;
+  letter-spacing: 0.1em;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  background: var(--cream2);
+  border-radius: 16px;
+  padding: 5px;
+  gap: 3px;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  animation: fadeSlideUp 0.6s 0.15s cubic-bezier(.16,1,.3,1) both;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 6px;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brown);
+  cursor: pointer;
+  border-radius: 11px;
+  transition: all 0.28s cubic-bezier(.4,0,.2,1);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: 11px;
+}
+
+.tab:hover:not(.active) {
+  background: rgba(200,149,42,0.1);
+  color: var(--ink);
+}
+
+.tab.active {
+  background: var(--ink);
+  color: var(--gold-l);
+  box-shadow: 0 2px 10px rgba(26,18,8,0.28);
+  transform: none;
+}
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active {
+  display: block;
+  animation: fadeSlideUp 0.42s cubic-bezier(.16,1,.3,1) both;
+}
+
+/* ════════════════════════════
+   TRANSLITERASI
+════════════════════════════ */
+.trans-container {
+  background: var(--white);
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.trans-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.trans-panel {
+  padding: 22px 22px 16px;
+  position: relative;
+}
+
+.trans-panel:first-child {
+  border-right: 1px solid var(--border);
+}
+
+.panel-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown);
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.trans-input {
+  width: 100%;
+  min-height: 120px;
+  border: none;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  color: var(--ink);
+  background: none;
+  resize: none;
+  line-height: 1.7;
+}
+
+.trans-input::placeholder { color: #BBA980; }
+
+.trans-output {
+  min-height: 120px;
+  word-break: break-all;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.trans-output.jawa-mode {
+  font-size: 34px;
+}
+
+.trans-output.latin-mode {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.char-unit {
+  display: inline-block;
+  animation: charBounceIn 0.3s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.trans-footer {
+  background: var(--cream2);
+  border-top: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(.4,0,.2,1);
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--brown);
+  letter-spacing: 0.03em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+  border-radius: 10px;
+}
+
+.btn:hover { color: var(--gold-l); border-color: var(--ink); }
+.btn:hover::before { transform: scaleX(1); }
+.btn span { position: relative; z-index: 1; }
+
+.btn-primary {
+  background: var(--gold);
+  color: white;
+  border-color: var(--gold);
+}
+.btn-primary::before { background: var(--ink); }
+.btn-primary:hover { color: var(--gold-l); border-color: var(--ink); }
+
+.swap-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 19px;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s cubic-bezier(.4,0,.2,1);
+  margin-left: auto;
+}
+
+.swap-btn:hover {
+  background: var(--ink);
+  color: var(--gold-l);
+  transform: rotate(180deg);
+  border-color: var(--ink);
+}
+
+.copied-badge {
+  font-size: 12px;
+  color: var(--teal);
+  font-weight: 500;
+  display: none;
+  animation: fadeSlideUp 0.25s ease;
+}
+
+/* ── BREAKDOWN ── */
+.breakdown {
+  margin-top: 18px;
+  display: none;
+}
+
+.breakdown-hdr {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brown);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.breakdown-hdr::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.breakdown-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.bcard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-align: center;
+  min-width: 84px;
+  cursor: default;
+  animation: cardPopIn 0.32s cubic-bezier(.34,1.56,.64,1) both;
+  transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+}
+
+.bcard:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(200,149,42,0.18);
+  border-color: var(--gold);
+}
+
+.bcard-glyph { font-size: 32px; line-height: 1.4; }
+.bcard-lat { font-size: 13px; font-weight: 500; color: var(--ink); margin-top: 2px; }
+.bcard-name { font-size: 10px; color: var(--brown); }
+.bcard-type {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════
+   BELAJAR
+════════════════════════════ */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 20px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.aksara-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.acard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(.34,1.2,.64,1);
+  animation: cardPopIn 0.38s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.acard:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 28px rgba(200,149,42,0.2);
+  border-color: var(--gold);
+}
+
+.acard.selected {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: scale(1.08);
+  box-shadow: 0 10px 28px rgba(26,18,8,0.28);
+}
+
+.acard.selected .ag { color: var(--gold-l); }
+.acard.selected .al { color: var(--gold); }
+
+.ag { font-size: 30px; color: var(--ink); line-height: 1.35; }
+.al { font-size: 11px; color: var(--brown); font-weight: 500; margin-top: 2px; }
+
+/* detail box */
+.aksara-detail {
+  background: var(--ink);
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  display: none;
+  animation: slideDownFade 0.38s cubic-bezier(.16,1,.3,1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+.aksara-detail::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(200,149,42,0.07);
+}
+
+.det-inner { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+.det-char { font-size: 80px; color: var(--gold-l); line-height: 1.05; animation: charBounceIn 0.4s cubic-bezier(.34,1.56,.64,1) both; }
+.det-body { flex: 1; min-width: 180px; }
+.det-name { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold); margin-bottom: 5px; }
+.det-latin { font-size: 13px; color: #B8A882; margin-bottom: 8px; }
+.det-desc { font-size: 13px; color: #C8B89A; line-height: 1.75; }
+.det-examples { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.dex {
+  background: rgba(200,149,42,0.1);
+  border: 1px solid rgba(200,149,42,0.22);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.dex:hover { background: rgba(200,149,42,0.2); transform: scale(1.04); }
+.dex-j { font-size: 24px; color: var(--gold-l); }
+.dex-l { font-size: 11px; color: #B8A882; margin-top: 2px; }
+
+/* Sandhangan */
+.sandh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.scard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: all 0.22s;
+  animation: fadeSlideUp 0.4s cubic-bezier(.16,1,.3,1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.scard:hover {
+  border-color: var(--gold);
+  transform: translateX(4px);
+  box-shadow: -3px 0 0 0 var(--gold);
+}
+
+.sc-char { font-size: 32px; min-width: 48px; text-align: center; }
+.sc-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.sc-desc { font-size: 11px; color: var(--brown); line-height: 1.55; margin-top: 1px; }
+
+/* Pasangan */
+.pas-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+}
+
+.pcard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px 6px;
+  text-align: center;
+  transition: all 0.22s;
+  animation: cardPopIn 0.35s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay: var(--delay, 0s);
+  cursor: default;
+}
+
+.pcard:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: scale(1.06);
+}
+
+.pcard:hover .pg { color: var(--gold-l); }
+.pcard:hover .pl { color: var(--gold); }
+
+.pg { font-size: 22px; color: var(--ink); }
+.pl { font-size: 10px; color: var(--brown); font-weight: 500; margin-top: 2px; }
+
+/* ════════════════════════════
+   ANGKA JAWA
+════════════════════════════ */
+.angka-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.angka-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(.34,1.2,.64,1);
+  animation: cardPopIn 0.35s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay: var(--delay,0s);
+}
+
+.angka-card:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 8px 20px rgba(26,18,8,0.2);
+}
+.angka-card:hover .an { color: var(--gold-l); }
+.angka-card:hover .an-n { color: var(--gold); }
+
+.an { font-size: 28px; color: var(--ink); }
+.an-n { font-size: 13px; font-weight: 500; color: var(--brown); margin-top: 3px; }
+
+.angka-converter {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.conv-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.conv-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.conv-input:focus { border-color: var(--gold); }
+
+.conv-result {
+  font-size: 42px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  animation: charBounceIn 0.35s cubic-bezier(.34,1.56,.64,1) both;
+  min-width: 100px;
+}
+
+.angka-info {
+  background: var(--ink);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  color: #C8B89A;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ════════════════════════════
+   SEJARAH
+════════════════════════════ */
+.sh-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 14px;
+  animation: fadeSlideUp 0.5s cubic-bezier(.16,1,.3,1) both;
+  transition: box-shadow 0.25s;
+}
+.sh-card:hover { box-shadow: 0 8px 32px rgba(200,149,42,0.12); }
+.sh-card:nth-child(2) { animation-delay: 0.08s; }
+.sh-card:nth-child(3) { animation-delay: 0.16s; }
+.sh-card:nth-child(4) { animation-delay: 0.24s; }
+
+.sh-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sh-title::before {
+  content: '';
+  width: 3px;
+  height: 20px;
+  background: var(--gold);
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sh-p {
+  font-size: 14px;
+  color: var(--brown);
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+.sh-p em { font-family: 'Playfair Display', serif; color: var(--ink); font-style: italic; }
+.sh-p strong { color: var(--ink); font-weight: 500; }
+
+.hanacaraka-box {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+  margin: 14px 0;
+  position: relative;
+  overflow: hidden;
+}
+.hanacaraka-box::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(200,149,42,0.08);
+}
+.hana-script {
+  font-size: 32px;
+  color: var(--gold-l);
+  line-height: 1.9;
+  letter-spacing: 3px;
+}
+.hana-trans {
+  font-size: 12px;
+  color: #B8A882;
+  margin-top: 8px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 22px; margin-top: 10px; }
+.tl-item {
+  position: relative;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--brown);
+  line-height: 1.65;
+  animation: fadeSlideUp 0.4s cubic-bezier(.16,1,.3,1) both;
+  animation-delay: var(--delay, 0s);
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 15px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--cream);
+  transition: transform 0.2s;
+}
+.tl-item:hover::before { transform: scale(1.4); }
+.tl-year { font-weight: 500; color: var(--ink); font-size: 12px; letter-spacing: 0.04em; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-22px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cardPopIn {
+  from { opacity: 0; transform: scale(0.82) translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes charBounceIn {
+  from { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes slideDownFade {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 2px 16px rgba(200,149,42,0.3); }
+  50%       { text-shadow: 0 2px 36px rgba(200,149,42,0.65), 0 0 80px rgba(200,149,42,0.2); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 540px) {
+  .trans-panels { grid-template-columns: 1fr; }
+  .trans-panel:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  .aksara-grid { grid-template-columns: repeat(4, 1fr); }
+  .pas-grid { grid-template-columns: repeat(4, 1fr); }
+  .sandh-grid { grid-template-columns: 1fr; }
+  .angka-grid { grid-template-columns: repeat(5, 1fr); }
+  .hero-script { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating aksara particles -->
+<div id="particles"></div>
+
+<div class="wrapper">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-script">ꦄꦏ꧀ꦱꦫ ꦗꦮ</div>
+    <div class="hero-ornament">❧ ✦ ✦ ✦ ❧</div>
+    <div class="hero-title">Transliterasi Aksara Jawa</div>
+    <div class="hero-sub">Warisan leluhur Nusantara sejak abad ke-9 Masehi</div>
+  </div>
+
+  <!-- ── TABS ── -->
+  <div class="tabs" id="tabs">
+    <button class="tab active">Transliterasi</button>
+    <button class="tab">Belajar Aksara</button>
+    <button class="tab">Angka Jawa</button>
+    <button class="tab">Sejarah</button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       TAB 1: TRANSLITERASI
+  ══════════════════════════════════════ -->
+  <div class="section active" id="sec-trans">
+
+    <div class="trans-container">
+      <div class="trans-panels">
+        <div class="trans-panel">
+          <div class="panel-label" id="lbl-in">Latin</div>
+          <textarea class="trans-input" id="t-input"
+            placeholder="Ketik teks Latin di sini&#10;Cth: yogyakarta, aksara jawa..."
+            oninput="handleInput()"></textarea>
+        </div>
+        <div class="trans-panel">
+          <div class="panel-label" id="lbl-out">Aksara Jawa</div>
+          <div class="trans-output jawa-mode" id="t-output"></div>
+        </div>
+      </div>
+      <div class="trans-footer">
+        <button class="btn btn-primary" onclick="copyResult()"><span>Salin hasil</span></button>
+        <button class="btn" onclick="clearAll()"><span>Hapus</span></button>
+        <button class="btn" onclick="nextContoh()"><span>Contoh ↗</span></button>
+        <button class="btn" onclick="gotoTab(1)"><span>Ke Belajar ↗</span></button>
+        <button class="swap-btn" onclick="swapDir()" title="Balik arah">⇄</button>
+        <span class="copied-badge" id="copied">✓ Tersalin!</span>
+      </div>
+    </div>
+
+    <div class="breakdown" id="breakdown">
+      <div class="breakdown-hdr">Penjelasan per aksara</div>
+      <div class="breakdown-cards" id="bd-cards"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       TAB 2: BELAJAR AKSARA
+  ══════════════════════════════════════ -->
+  <div class="section" id="sec-belajar">
+
+    <div class="aksara-detail" id="aksara-detail"></div>
+
+    <div class="section-title">Aksara Nglegena — 20 Aksara Dasar</div>
+    <div class="aksara-grid" id="grid-nglegena"></div>
+
+    <div class="section-title">Sandhangan — Tanda Vokal & Konsonan</div>
+    <div class="sandh-grid" id="grid-sandh"></div>
+
+    <div class="section-title" style="margin-top: 8px;">Pasangan — Konsonan Mati</div>
+    <p style="font-size:12px; color:var(--brown); margin-bottom:12px; margin-top:-8px;">
+      Pasangan digunakan untuk menulis konsonan mati yang bergabung dengan aksara sebelumnya — muncul di bawah aksara.
+    </p>
+    <div class="pas-grid" id="grid-pasangan"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       TAB 3: ANGKA JAWA
+  ══════════════════════════════════════ -->
+  <div class="section" id="sec-angka">
+
+    <div class="section-title">Angka Jawa (꧐–꧙)</div>
+    <p style="font-size:13px; color:var(--brown); margin-bottom:18px; line-height:1.7;">
+      Sistem angka Jawa ditulis diapit tanda <strong style="color:var(--ink);">pada pangkat</strong> (꧇).
+      Contoh: angka 2025 = ꧇꧒꧐꧒꧕꧇
+    </p>
+
+    <div class="angka-grid" id="grid-angka"></div>
+
+    <div class="angka-converter">
+      <div class="section-title">Konversi Angka</div>
+      <div class="conv-row">
+        <input class="conv-input" id="angka-in" type="text" maxlength="6"
+          placeholder="Masukkan angka (0–999999)"
+          oninput="convertAngka()">
+        <div class="conv-result" id="angka-out"></div>
+      </div>
+      <div class="angka-info">
+        Angka Jawa menggunakan sistem desimal (basis 10) seperti angka Arab.
+        Setiap digit diganti dengan simbol Jawa yang sepadan, lalu seluruh angka diapit dengan
+        <strong style="color:var(--gold-l);">꧇...꧇</strong> (pada pangkat).
+        Digunakan dalam prasasti, naskah lontar, dan kalender Jawa.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       TAB 4: SEJARAH
+  ══════════════════════════════════════ -->
+  <div class="section" id="sec-sejarah">
+
+    <div class="sh-card">
+      <div class="sh-title">Apa itu Aksara Jawa?</div>
+      <p class="sh-p">Aksara Jawa atau <em>Hanacaraka</em> adalah sistem tulisan <strong>abugida</strong> yang digunakan untuk menulis bahasa Jawa. Setiap karakter dasar mewakili satu suku kata dengan vokal bawaan "a". Vokal lain ditambahkan melalui sandhangan (diakritik).</p>
+      <p class="sh-p">Aksara ini telah masuk standar <strong>Unicode resmi</strong> (blok U+A980–U+A9DF) sejak versi 5.2 (2009) dan diajarkan sebagai muatan lokal di sekolah Jawa Tengah dan DI Yogyakarta.</p>
+    </div>
+
+    <div class="sh-card">
+      <div class="sh-title">Legenda Aji Saka & Hanacaraka</div>
+      <p class="sh-p">Ke-20 aksara dasar membentuk dua baris kalimat bermakna yang mengisahkan tragedi dua hamba setia Raja Aji Saka:</p>
+      <div class="hanacaraka-box">
+        <div class="hana-script">ꦲꦤꦕꦫꦏ ꦢꦠꦱꦮꦭ<br>ꦥꦝꦗꦪꦚ ꦩꦒꦧꦛꦔ</div>
+        <div class="hana-trans">
+          "Ha na ca ra ka — da ta sa wa la"<br>
+          "Pa dha ja ya nya — ma ga ba tha nga"<br>
+          <span style="font-size:11px; color:#9A8A6A;">"Ada utusan, dua hamba yang sama-sama perkasa, keduanya sama-sama gugur"</span>
+        </div>
+      </div>
+      <p class="sh-p">Kisah ini menjadi fondasi urutan 20 aksara Jawa yang hingga kini diajarkan dengan sistem hafalan <em>hanacaraka</em>.</p>
+    </div>
+
+    <div class="sh-card">
+      <div class="sh-title">Garis Silsilah Aksara</div>
+      <p class="sh-p">Aksara Jawa berevolusi melalui jalur panjang selama lebih dari satu milenium:</p>
+      <p class="sh-p" style="text-align:center; font-family:'Playfair Display',serif; font-size:15px; letter-spacing:1px; color:var(--ink);">
+        Brahmi → Pallawa → Kawi → Aksara Jawa
+      </p>
+      <p class="sh-p">Pengaruh aksara India masuk ke Nusantara lewat jalur perdagangan dan penyebaran agama Hindu-Buddha. Aksara Kawi adalah bentuk peralihan yang masih digunakan dalam teks keagamaan Bali hingga hari ini.</p>
+    </div>
+
+    <div class="sh-card">
+      <div class="sh-title">Lini Masa Sejarah</div>
+      <ul class="timeline">
+        <li class="tl-item" style="--delay:0.05s"><div class="tl-year">Abad ke-4 M</div>Masuknya pengaruh aksara Brahmi India ke Nusantara melalui jalur perdagangan laut dan para pendeta Hindu-Buddha.</li>
+        <li class="tl-item" style="--delay:0.10s"><div class="tl-year">Abad ke-7–8</div>Aksara Pallawa berkembang menjadi Aksara Kawi di Jawa, digunakan dalam prasasti Dinoyo (760 M) — salah satu yang tertua.</li>
+        <li class="tl-item" style="--delay:0.15s"><div class="tl-year">Abad ke-9</div>Prasasti Anjuk Ladang (937 M) — naskah berbahasa Jawa Kuno dari era Mataram Kuno, ditemukan di Nganjuk, Jawa Timur.</li>
+        <li class="tl-item" style="--delay:0.20s"><div class="tl-year">Abad ke-14–15</div>Masa kejayaan Kerajaan Majapahit — aksara Jawa dipakai luas dalam naskah lontar, prasasti batu, dan karya sastra Kakawin.</li>
+        <li class="tl-item" style="--delay:0.25s"><div class="tl-year">Abad ke-17–18</div>Kesultanan Mataram Islam — lahir karya sastra agung <em>Babad Tanah Jawi</em>, <em>Serat Centhini</em>, dan <em>Serat Wulangreh</em>.</li>
+        <li class="tl-item" style="--delay:0.30s"><div class="tl-year">Era kolonial</div>VOC dan pemerintah Belanda mendokumentasikan aksara Jawa. Huruf Latin perlahan menggantikan fungsi administratif aksara Jawa.</li>
+        <li class="tl-item" style="--delay:0.35s"><div class="tl-year">2009</div>Aksara Jawa secara resmi masuk standar Unicode 5.2 (U+A980–U+A9DF), membuka era digitalisasi aksara tradisional ini.</li>
+        <li class="tl-item" style="--delay:0.40s"><div class="tl-year">Kini</div>Diajarkan sebagai mata pelajaran wajib muatan lokal di SD–SMA se-Jawa Tengah dan DI Yogyakarta. Gerakan digitalisasi naskah kuna terus berkembang.</li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  DATA
+// ════════════════════════════════════════════════════════
+
+const NGLEGENA = [
+  {j:'ꦲ',l:'ha',n:'Ha',d:'Aksara pertama Hanacaraka. Melambangkan bunyi h- atau berfungsi sebagai sandaran untuk vokal awal kata.',ex:[{j:'ꦲꦸꦗꦤ꧀',l:'hujan'},{j:'ꦲꦶꦗꦺꦴ',l:'hijo'}]},
+  {j:'ꦤ',l:'na',n:'Na',d:'Nasal alveolar bersuara. Salah satu aksara paling sering muncul dalam kosakata Jawa dan Indonesia.',ex:[{j:'ꦤꦩ',l:'nama'},{j:'ꦤꦺꦒꦫ',l:'negara'}]},
+  {j:'ꦕ',l:'ca',n:'Ca',d:'Afrikat palatal tak bersuara. Bunyinya seperti "c" dalam kata "coba", "cinta", atau "cakra".',ex:[{j:'ꦕꦶꦤ꧀ꦠ',l:'cinta'},{j:'ꦕꦺꦫ꧀ꦩꦶꦤ꧀',l:'cermin'}]},
+  {j:'ꦫ',l:'ra',n:'Ra',d:'Getar alveolar bersuara. Aksara Ra memiliki pasangan unik bernama "rekan" yang diletakkan di atas aksara lain.',ex:[{j:'ꦫꦗ',l:'raja'},{j:'ꦫꦸꦩꦃ',l:'rumah'}]},
+  {j:'ꦏ',l:'ka',n:'Ka',d:'Letup velar tak bersuara. Aksara Ka sangat produktif dalam bahasa Jawa, Indonesia, dan kata serapan Sanskrit.',ex:[{j:'ꦏꦸꦢ',l:'kuda'},{j:'ꦏꦫꦠꦸ',l:'kartu'}]},
+  {j:'ꦢ',l:'da',n:'Da',d:'Letup alveolar bersuara. Berbeda dengan Dha (retroflex). Digunakan untuk bunyi d- biasa seperti "dalam", "darah".',ex:[{j:'ꦢꦭꦩ꧀',l:'dalam'},{j:'ꦢꦺꦱ',l:'desa'}]},
+  {j:'ꦠ',l:'ta',n:'Ta',d:'Letup alveolar tak bersuara. Berbeda dengan Tha (retroflex). Digunakan untuk bunyi t- biasa.',ex:[{j:'ꦠꦤꦃ',l:'tanah'},{j:'ꦠꦶꦒ',l:'tiga'}]},
+  {j:'ꦱ',l:'sa',n:'Sa',d:'Desis alveolar tak bersuara. Sangat produktif dalam kosakata Jawa, Sanskrit, dan bahasa Melayu.',ex:[{j:'ꦱꦠꦸ',l:'satu'},{j:'ꦱꦸꦁꦒꦻ',l:'sungai'}]},
+  {j:'ꦮ',l:'wa',n:'Wa',d:'Semivokal bilabial. Dalam posisi tertentu dapat melemah menjadi bunyi vokal u. Banyak muncul dalam kata kawi.',ex:[{j:'ꦮꦪꦁ',l:'wayang'},{j:'ꦮꦁꦱ',l:'wangsa'}]},
+  {j:'ꦭ',l:'la',n:'La',d:'Lateral alveolar bersuara. Frekuensi penggunaannya sangat tinggi dalam bahasa Jawa.',ex:[{j:'ꦭꦁꦒꦶꦠ꧀',l:'langit'},{j:'ꦭꦸꦏ',l:'luka'}]},
+  {j:'ꦥ',l:'pa',n:'Pa',d:'Letup bilabial tak bersuara. Banyak muncul dalam kata-kata dari akar Sanskrit maupun bahasa Jawa asli.',ex:[{j:'ꦥꦢꦶ',l:'padi'},{j:'ꦥꦸꦭꦸ',l:'pulo'}]},
+  {j:'ꦝ',l:'dha',n:'Dha',d:'Letup retroflex bersuara — bunyi khas Jawa di mana lidah melengkung ke langit-langit keras. Tidak ada padanannya dalam bahasa Indonesia.',ex:[{j:'ꦝꦭꦁ',l:'dhalang'},{j:'ꦝꦶꦁꦏ꧀ꦭꦶꦏ꧀',l:'dhingklik'}]},
+  {j:'ꦗ',l:'ja',n:'Ja',d:'Afrikat palatal bersuara. Bunyinya seperti "j" dalam kata "jalan", "jaring", atau "jembatan".',ex:[{j:'ꦗꦮ',l:'jawa'},{j:'ꦗꦭꦤ꧀',l:'jalan'}]},
+  {j:'ꦪ',l:'ya',n:'Ya',d:'Semivokal palatal bersuara. Sering muncul di tengah atau akhir kata sebagai perlunak bunyi vokal.',ex:[{j:'ꦪꦺꦴꦒ꧀ꦪ',l:'yogya'},{j:'ꦪꦸꦢ',l:'yuda'}]},
+  {j:'ꦚ',l:'nya',n:'Nya',d:'Nasal palatal bersuara — bunyi khas "ny" seperti dalam "nyata", "nyaman", "nyanyian". Satu aksara untuk dua huruf Latin.',ex:[{j:'ꦚꦠ',l:'nyata'},{j:'ꦚꦩꦤ꧀',l:'nyaman'}]},
+  {j:'ꦩ',l:'ma',n:'Ma',d:'Nasal bilabial bersuara. Salah satu aksara paling sering muncul; hadir dalam hampir semua kosakata Jawa.',ex:[{j:'ꦩꦠ',l:'mata'},{j:'ꦩꦁꦒ',l:'mangga'}]},
+  {j:'ꦒ',l:'ga',n:'Ga',d:'Letup velar bersuara. Banyak muncul dalam kata-kata budaya Jawa seperti gamelan, garebeg, gunungan.',ex:[{j:'ꦒꦗꦃ',l:'gajah'},{j:'ꦒꦩꦺꦭꦤ꧀',l:'gamelan'}]},
+  {j:'ꦧ',l:'ba',n:'Ba',d:'Letup bilabial bersuara. Sering muncul dalam nama tempat Jawa seperti Banyuwangi, Brebes, Banyumas.',ex:[{j:'ꦧꦠꦶꦏ꧀',l:'batik'},{j:'ꦧꦸꦒ',l:'buga'}]},
+  {j:'ꦛ',l:'tha',n:'Tha',d:'Letup retroflex tak bersuara — bunyi khas Jawa; lidah melengkung ke langit-langit. Tidak ada dalam bahasa Indonesia.',ex:[{j:'ꦛꦺꦴꦫꦺꦏ꧀',l:'thorek'},{j:'ꦛꦶꦭꦶꦒ꧀',l:'thilig'}]},
+  {j:'ꦔ',l:'nga',n:'Nga',d:'Nasal velar — bunyi "ng" sebagai aksara penuh. Aksara terakhir Hanacaraka. Bentuk sandhangan-nya adalah cecak (ꦁ).',ex:[{j:'ꦔꦺꦴꦥꦶ',l:'ngopi'},{j:'ꦔꦶꦩ꧀ꦥꦶ',l:'ngimpi'}]},
+];
+
+const SANDHANGAN = [
+  {c:'ꦶ',n:'Wulu',d:'Vokal i — mengubah vokal dasar -a menjadi -i (ka→ki, ba→bi, ma→mi)'},
+  {c:'ꦸ',n:'Suku',d:'Vokal u — mengubah vokal dasar -a menjadi -u (ka→ku, ra→ru, ta→tu)'},
+  {c:'ꦺ',n:'Taling',d:'Vokal é/è — diletakkan di DEPAN aksara yang dimodifikasi, bukan di belakang'},
+  {c:'ꦼ',n:'Pepet',d:'Vokal ê (schwa) — bunyi e lemah seperti dalam "emak", "enak", "emas"'},
+  {c:'ꦺꦴ',n:'Taling-Tarung',d:'Vokal o — Taling di depan + Tarung di belakang aksara (ka→ko, ba→bo)'},
+  {c:'ꦁ',n:'Cecak',d:'Konsonan penutup -ng (nasal velar) — CARA BAKU menulis bunyi "ng" akhir atau tengah'},
+  {c:'ꦂ',n:'Layar',d:'Konsonan penutup -r — diletakkan di atas aksara berikutnya sebagai tanda r-mati'},
+  {c:'ꦃ',n:'Wignyan',d:'Konsonan penutup -h — diletakkan setelah aksara; menandai bunyi h di akhir suku kata'},
+  {c:'꧀',n:'Pangkon',d:'Pematek — mematikan vokal bawaan -a, menjadikan aksara sebagai konsonan murni'},
+  {c:'ꦀ',n:'Cecak Telu',d:'Tanda nasalisasi anusvara; dipakai pada kata serapan Sanskrit tertentu'},
+  {c:'ꦄ',n:'Swara A',d:'Vokal mandiri A — dipakai jika kata atau suku kata dimulai dengan vokal a tanpa konsonan'},
+  {c:'ꦆ',n:'Swara I',d:'Vokal mandiri I — dipakai jika suku kata dimulai dengan vokal i'},
+  {c:'ꦈ',n:'Swara U',d:'Vokal mandiri U — dipakai jika suku kata dimulai dengan vokal u'},
+  {c:'ꦌ',n:'Swara E',d:'Vokal mandiri E — dipakai untuk vokal e di awal suku kata'},
+  {c:'ꦎ',n:'Swara O',d:'Vokal mandiri O — dipakai untuk vokal o di awal suku kata'},
+];
+
+const PASANGAN = [
+  {j:'꧀ꦲ',l:'h'},{j:'꧀ꦤ',l:'n'},{j:'꧀ꦕ',l:'c'},{j:'꧀ꦫ',l:'r'},{j:'꧀ꦏ',l:'k'},
+  {j:'꧀ꦢ',l:'d'},{j:'꧀ꦠ',l:'t'},{j:'꧀ꦱ',l:'s'},{j:'꧀ꦮ',l:'w'},{j:'꧀ꦭ',l:'l'},
+  {j:'꧀ꦥ',l:'p'},{j:'꧀ꦝ',l:'dh'},{j:'꧀ꦗ',l:'j'},{j:'꧀ꦪ',l:'y'},{j:'꧀ꦚ',l:'ny'},
+  {j:'꧀ꦩ',l:'m'},{j:'꧀ꦒ',l:'g'},{j:'꧀ꦧ',l:'b'},{j:'꧀ꦛ',l:'th'},{j:'꧀ꦔ',l:'ng'},
+];
+
+const ANGKA_MAP = {'0':'꧐','1':'꧑','2':'꧒','3':'꧓','4':'꧔','5':'꧕','6':'꧖','7':'꧗','8':'꧘','9':'꧙'};
+
+// ════════════════════════════════════════════════════════
+//  TRANSLITERASI ENGINE (BAKU)
+// ════════════════════════════════════════════════════════
+const BASE = {
+  ha:'ꦲ',na:'ꦤ',ca:'ꦕ',ra:'ꦫ',ka:'ꦏ',da:'ꦢ',ta:'ꦠ',sa:'ꦱ',wa:'ꦮ',la:'ꦭ',
+  pa:'ꦥ',dha:'ꦝ',ja:'ꦗ',ya:'ꦪ',nya:'ꦚ',ma:'ꦩ',ga:'ꦒ',ba:'ꦧ',tha:'ꦛ',nga:'ꦔ',
+};
+
+const VOWEL_S = { i:'ꦶ', u:'ꦸ', é:'ꦺ', è:'ꦺ', e:'ꦼ', o:'ꦺꦴ' };
+const SWARA   = { a:'ꦄ', i:'ꦆ', u:'ꦈ', e:'ꦌ', é:'ꦌ', è:'ꦌ', o:'ꦎ' };
+const FINAL_C = { ng:'ꦁ', r:'ꦂ', h:'ꦃ' };
+
+const CONS_MAP = {
+  h:'ha',n:'na',c:'ca',r:'ra',k:'ka',d:'da',t:'ta',s:'sa',w:'wa',l:'la',
+  p:'pa',dh:'dha',j:'ja',y:'ya',ny:'nya',m:'ma',g:'ga',b:'ba',th:'tha',ng:'nga',
+};
+
+function tokenize(word) {
+  const out = [];
+  const t = word.toLowerCase();
+  let i = 0;
+  while (i < t.length) {
+    if (t.slice(i,i+3) === 'nya') { out.push({type:'cons',val:'ny'}); i+=2; continue; }
+    if (t.slice(i,i+3) === 'nga') { out.push({type:'cons',val:'ng'}); i+=2; continue; }
+    if (t.slice(i,i+2) === 'ng')  { out.push({type:'cons',val:'ng'}); i+=2; continue; }
+    if (t.slice(i,i+2) === 'ny')  { out.push({type:'cons',val:'ny'}); i+=2; continue; }
+    if (t.slice(i,i+2) === 'dh')  { out.push({type:'cons',val:'dh'}); i+=2; continue; }
+    if (t.slice(i,i+2) === 'th')  { out.push({type:'cons',val:'th'}); i+=2; continue; }
+    const ch = t[i];
+    if ('aeiouéèê'.includes(ch)) { out.push({type:'vowel',val:ch}); i++; continue; }
+    if ('hncrkdtswlpjymgb'.includes(ch)) { out.push({type:'cons',val:ch}); i++; continue; }
+    out.push({type:'other',val:word[i]}); i++;
+  }
+  return out;
+}
+
+function convertWord(word) {
+  const toks = tokenize(word);
+  let out = '';
+  let i = 0;
+  while (i < toks.length) {
+    const tok = toks[i];
+    if (tok.type === 'other') { out += tok.val; i++; continue; }
+
+    if (tok.type === 'vowel') {
+      const v = tok.val === 'è' ? 'é' : tok.val === 'ê' ? 'e' : tok.val;
+      out += SWARA[v] || tok.val;
+      i++; continue;
+    }
+
+    if (tok.type === 'cons') {
+      const cons = tok.val;
+      const next = toks[i+1];
+      const hasVowel = next && next.type === 'vowel';
+
+      if (hasVowel) {
+        const bk = CONS_MAP[cons] || cons+'a';
+        const bc = BASE[bk] || '';
+        const v  = next.val === 'è' ? 'é' : next.val === 'ê' ? 'e' : next.val;
+        if (v === 'a') {
+          out += bc;
+        } else if (v === 'o') {
+          out += 'ꦺ' + bc + 'ꦴ';
+        } else if (v === 'é' || v === 'è') {
+          out += 'ꦺ' + bc;
+        } else {
+          out += bc + (VOWEL_S[v] || '');
+        }
+        i += 2; continue;
+      }
+
+      // konsonan mati
+      if (cons === 'ng') { out += 'ꦁ'; i++; continue; }
+      if (cons === 'r')  { out += 'ꦂ'; i++; continue; }
+      if (cons === 'h')  { out += 'ꦃ'; i++; continue; }
+
+      const bk = CONS_MAP[cons] || cons+'a';
+      const bc = BASE[bk] || '';
+      if (bc) out += bc + '꧀';
+      i++; continue;
+    }
+    i++;
+  }
+  return out;
+}
+
+function latinToJawa(text) {
+  return text.split(/(\s+|[.,!?;:"\-—()\[\]{}])/).map(seg => {
+    if (/^\s+$/.test(seg) || /^[.,!?;:"\-—()\[\]{}]$/.test(seg)) return seg;
+    return convertWord(seg);
+  }).join('');
+}
+
+const JAWA_TO_LAT = [
+  ['ꦺꦴ','o'],['ꦺ','é'],['ꦼ','e'],['ꦶ','i'],['ꦸ','u'],
+  ['ꦁ','ng'],['ꦂ','r'],['ꦃ','h'],['꧀',''],
+  ['ꦲ','ha'],['ꦤ','na'],['ꦕ','ca'],['ꦫ','ra'],['ꦏ','ka'],
+  ['ꦢ','da'],['ꦠ','ta'],['ꦱ','sa'],['ꦮ','wa'],['ꦭ','la'],
+  ['ꦥ','pa'],['ꦝ','dha'],['ꦗ','ja'],['ꦪ','ya'],['ꦚ','nya'],
+  ['ꦩ','ma'],['ꦒ','ga'],['ꦧ','ba'],['ꦛ','tha'],['ꦔ','nga'],
+  ['ꦄ','a'],['ꦆ','i'],['ꦈ','u'],['ꦌ','e'],['ꦎ','o'],
+];
+
+function jawaToLatin(text) {
+  let res = text;
+  for(const [j,l] of JAWA_TO_LAT) res = res.split(j).join(l);
+  return res;
+}
+
+// Breakdown map
+const BDMAP = {};
+NGLEGENA.forEach(a => { BDMAP[a.j] = {l:a.l, n:a.n, t:'Nglegena'}; });
+SANDHANGAN.forEach(s => {
+  for(const ch of [...s.c]) {
+    if(!BDMAP[ch]) BDMAP[ch] = {l:s.n.toLowerCase().replace(/swara /,''), n:s.n, t:'Sandhangan'};
+  }
+});
+BDMAP['ꦴ'] = {l:'(tarung)',n:'Tarung',t:'Sandhangan'};
+
+// ════════════════════════════════════════════════════════
+//  STATE & UI
+// ════════════════════════════════════════════════════════
+let dir = 'l2j';
+let contohIdx = 0;
+const CONTOHS = [
+  'yogyakarta','aksara jawa','gamelan','wayang kulit',
+  'kerajaan majapahit','belajar bahasa jawa','nusantara',
+  'keraton solo','batik tulis','gunungan','selamat datang',
+];
+
+function handleInput() {
+  const val = document.getElementById('t-input').value;
+  const outEl = document.getElementById('t-output');
+  let out = '';
+
+  if (dir === 'l2j') {
+    out = latinToJawa(val);
+    outEl.className = 'trans-output jawa-mode';
+    // animate each logical unit
+    const units = [...out];
+    outEl.innerHTML = units.map((c,i) =>
+      `<span class="char-unit" style="animation-delay:${i*0.032}s">${c}</span>`
+    ).join('');
+  } else {
+    out = jawaToLatin(val);
+    outEl.className = 'trans-output latin-mode';
+    outEl.textContent = out;
+  }
+
+  const bdEl = document.getElementById('breakdown');
+  const cardsEl = document.getElementById('bd-cards');
+
+  if (val.trim()) {
+    const jawaStr = dir === 'l2j' ? out : val;
+    const seen = new Set();
+    let cards = '', delay = 0;
+    for (const ch of [...jawaStr]) {
+      if (seen.has(ch) || ch === ' ') continue;
+      seen.add(ch);
+      if (BDMAP[ch]) {
+        const info = BDMAP[ch];
+        cards += `<div class="bcard" style="animation-delay:${delay.toFixed(2)}s">
+          <div class="bcard-glyph">${ch}</div>
+          <div class="bcard-lat">${info.l}</div>
+          <div class="bcard-name">${info.n}</div>
+          <div class="bcard-type">${info.t}</div>
+        </div>`;
+        delay += 0.045;
+      }
+    }
+    cardsEl.innerHTML = cards;
+    bdEl.style.display = 'block';
+  } else {
+    bdEl.style.display = 'none';
+  }
+}
+
+function swapDir() {
+  dir = dir === 'l2j' ? 'j2l' : 'l2j';
+  document.getElementById('lbl-in').textContent  = dir === 'l2j' ? 'Latin' : 'Aksara Jawa';
+  document.getElementById('lbl-out').textContent = dir === 'l2j' ? 'Aksara Jawa' : 'Latin';
+  document.getElementById('t-input').placeholder =
+    dir === 'l2j' ? 'Ketik teks Latin di sini...' : 'Tempel aksara Jawa di sini...';
+  clearAll();
+}
+
+function clearAll() {
+  document.getElementById('t-input').value = '';
+  document.getElementById('t-output').innerHTML = '';
+  document.getElementById('breakdown').style.display = 'none';
+}
+
+function copyResult() {
+  const text = document.getElementById('t-output').textContent;
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    const el = document.getElementById('copied');
+    el.style.display = 'inline';
+    setTimeout(() => el.style.display = 'none', 2200);
+  });
+}
+
+function nextContoh() {
+  if (dir !== 'l2j') {
+    dir = 'l2j';
+    document.getElementById('lbl-in').textContent = 'Latin';
+    document.getElementById('lbl-out').textContent = 'Aksara Jawa';
+  }
+  document.getElementById('t-input').value = CONTOHS[contohIdx % CONTOHS.length];
+  contohIdx++;
+  handleInput();
+}
+
+// ════════════════════════════════════════════════════════
+//  TABS
+// ════════════════════════════════════════════════════════
+const TAB_IDS = ['sec-trans','sec-belajar','sec-angka','sec-sejarah'];
+document.querySelectorAll('.tab').forEach((btn, idx) => {
+  btn.addEventListener('click', () => gotoTab(idx));
+});
+
+function gotoTab(idx) {
+  document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i===idx));
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===idx));
+}
+
+// ════════════════════════════════════════════════════════
+//  BUILD GRIDS
+// ════════════════════════════════════════════════════════
+function buildNglegena() {
+  document.getElementById('grid-nglegena').innerHTML =
+    NGLEGENA.map((a,i) =>
+      `<div class="acard" style="--delay:${(i*0.035).toFixed(2)}s" onclick="showAksaraDetail(${i})">
+        <div class="ag">${a.j}</div>
+        <div class="al">${a.l}</div>
+      </div>`
+    ).join('');
+}
+
+function showAksaraDetail(i) {
+  document.querySelectorAll('.acard').forEach(c => c.classList.remove('selected'));
+  const cards = document.querySelectorAll('#grid-nglegena .acard');
+  if (cards[i]) cards[i].classList.add('selected');
+  const a = NGLEGENA[i];
+  const det = document.getElementById('aksara-detail');
+  det.style.display = 'block';
+  det.innerHTML = `
+    <div class="det-inner">
+      <div class="det-char">${a.j}</div>
+      <div class="det-body">
+        <div class="det-name">${a.n}</div>
+        <div class="det-latin">/${a.l}/ — bunyi ${a.l}</div>
+        <div class="det-desc">${a.d}</div>
+        <div class="det-examples">
+          ${a.ex.map(x=>`<div class="dex"><div class="dex-j">${x.j}</div><div class="dex-l">${x.l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  det.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function buildSandhangan() {
+  document.getElementById('grid-sandh').innerHTML =
+    SANDHANGAN.map((s,i) =>
+      `<div class="scard" style="--delay:${(i*0.04).toFixed(2)}s">
+        <div class="sc-char">${s.c}</div>
+        <div><div class="sc-name">${s.n}</div><div class="sc-desc">${s.d}</div></div>
+      </div>`
+    ).join('');
+}
+
+function buildPasangan() {
+  document.getElementById('grid-pasangan').innerHTML =
+    PASANGAN.map((p,i) =>
+      `<div class="pcard" style="--delay:${(i*0.03).toFixed(2)}s" title="${p.l}">
+        <div class="pg">${p.j}</div>
+        <div class="pl">${p.l}</div>
+      </div>`
+    ).join('');
+}
+
+function buildAngka() {
+  document.getElementById('grid-angka').innerHTML =
+    Object.entries(ANGKA_MAP).map(([n,j],i) =>
+      `<div class="angka-card" style="--delay:${(i*0.04).toFixed(2)}s">
+        <div class="an">${j}</div>
+        <div class="an-n">${n}</div>
+      </div>`
+    ).join('');
+}
+
+function convertAngka() {
+  const val = document.getElementById('angka-in').value.replace(/[^0-9]/g,'');
+  document.getElementById('angka-in').value = val;
+  if (!val) { document.getElementById('angka-out').textContent = ''; return; }
+  const jawa = val.split('').map(c => ANGKA_MAP[c] || c).join('');
+  document.getElementById('angka-out').textContent = '꧇' + jawa + '꧇';
+}
+
+// ════════════════════════════════════════════════════════
+//  FLOATING PARTICLES
+// ════════════════════════════════════════════════════════
+function spawnParticles() {
+  const chars = ['ꦲ','ꦤ','ꦕ','ꦫ','ꦏ','ꦢ','ꦠ','ꦱ','ꦮ','ꦭ','ꦥ','ꦗ','ꦪ','ꦩ','ꦒ','ꦧ','ꦔ','ꦄ','ꦶ','ꦸ','ꦺ','ꦁ'];
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = chars[Math.floor(Math.random()*chars.length)];
+    el.style.left = (Math.random()*100) + 'vw';
+    el.style.fontSize = (14 + Math.random()*14) + 'px';
+    el.style.animationDuration = (18 + Math.random()*24) + 's';
+    el.style.animationDelay = (Math.random()*20) + 's';
+    container.appendChild(el);
+  }
+}
+
+// ── INIT ──
+buildNglegena();
+buildSandhangan();
+buildPasangan();
+buildAngka();
+spawnParticles();
+</script>
+</body>
+</html>
